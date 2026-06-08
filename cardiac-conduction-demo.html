@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cardiac Conduction Teaching Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* MCAS palette per Project Update 2026-05-29: Navy #0B1530, Rust #8B3A2E, Gold #C9A14A, Dark #060A18.
+       Cream is intentionally omitted (teaching materials rule). Cards white, page off-white. */
+    --navy:#0B1530; --navy-mid:#1C2B50; --ink-soft:#14213D; --ink-muted:#3D4860;
+    --gold:#C9A14A; --gold-text:#6E5018; --gold-bright:#DCB45C;
+    --terra:#8B3A2E; --terra-text:#8B3A2E; --terra-bright:#A0452F;
+    --teal-text:#8B3A2E; --teal-bright:#A0452F;
+    --plum-text:#0B1530; --slate-text:#334155; --admin-text:#2C3E50;
+    --rule:#B8BEC8; --rule-soft:#DCE0E6; --rule-faint:#E8EBEF;
+    --white:#ffffff; --offwhite:#fafaf9;
+    --completed-bg:#EAEEF4; --completed-bd:#0B1530;
+    --card-shadow:0 1px 3px rgba(11,21,48,0.08), 0 1px 2px rgba(11,21,48,0.05);
+    --lift-shadow:0 6px 16px rgba(11,21,48,0.10), 0 3px 6px rgba(11,21,48,0.06);
+    /* Monitor channel colors. ECG green is conventional ICU coloring and is swappable. */
+    --mon-bg:#060A18; --mon-grid:#1d3b2e; --mon-grid-soft:#13241c;
+    --ecg-trace:#33E08A; --pleth-trace:#5BC8D6; --abp-color:#E59575; --rr-color:#E5B45C;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--offwhite); color:var(--ink-soft);
+    font-family:"Atkinson Hyperlegible", system-ui, sans-serif;
+    font-size:16px; line-height:1.6;
+  }
+  em,i,cite,dfn,var{font-style:normal !important}
+  h1,h2,h3,.ui{font-family:"Plus Jakarta Sans", system-ui, sans-serif}
+  a{color:var(--terra-text)}
+  .skip{position:absolute;left:-9999px;top:auto}
+  .skip:focus{left:16px;top:16px;z-index:50;background:var(--navy);color:#fff;padding:10px 14px;border-radius:4px}
+  :focus-visible{outline:3px solid var(--terra-text);outline-offset:2px}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 56px}
+
+  /* Header */
+  .eyebrow{font-family:"Plus Jakarta Sans";font-weight:700;font-size:12px;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--terra-text)}
+  h1{font-weight:800;color:var(--navy);font-size:34px;line-height:1.12;margin:8px 0 6px}
+  .subhead{font-family:"Plus Jakarta Sans";font-weight:600;color:var(--terra-text);font-size:19px;margin:0 0 12px}
+  .usage{color:var(--ink-muted);max-width:64ch;margin:0}
+
+  .divider{height:1px;background:var(--rule-soft);border:0;margin:26px 0}
+
+  /* Objective frame */
+  .obj{border:1px solid var(--rule-soft);border-left:4px solid var(--navy);background:var(--white);
+    box-shadow:var(--card-shadow);border-radius:4px;padding:18px 20px}
+  .obj .lab{font-family:"Plus Jakarta Sans";font-weight:700;font-size:11px;letter-spacing:.07em;
+    text-transform:uppercase;color:var(--ink-muted);margin:0 0 6px}
+  .obj .formal{font-family:"Plus Jakarta Sans";font-weight:700;color:var(--navy);font-size:18px;margin:0}
+  .obj .trans{color:var(--terra-text);font-weight:700;margin:10px 0 0;font-family:"Plus Jakarta Sans";font-size:15px}
+  .obj .trans .tag{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--terra);display:block;margin-bottom:2px;font-weight:700}
+
+  /* Monitor */
+  .mon-caption{font-family:"Plus Jakarta Sans";font-weight:700;font-size:11px;letter-spacing:.07em;
+    text-transform:uppercase;color:var(--ink-muted);margin:0 0 8px}
+  .monitor{background:var(--mon-bg);border:1px solid #0f1822;border-radius:6px;overflow:hidden;
+    box-shadow:var(--lift-shadow)}
+  .mon-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 14px;
+    background:#0b121b;border-bottom:1px solid #142231;color:#aebccd;
+    font-family:"Plus Jakarta Sans";font-size:12px;font-weight:600;letter-spacing:.03em}
+  .mon-top .id{color:#dfe8f1;font-weight:700}
+  .mon-top .clock{margin-left:auto;color:#dfe8f1;font-variant-numeric:tabular-nums}
+  .alarm{display:inline-flex;align-items:center;gap:6px;background:rgba(229,180,92,.14);
+    border:1px solid var(--gold);color:var(--gold-bright);padding:3px 10px;border-radius:99px;
+    font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+  .alarm .dot{width:8px;height:8px;border-radius:99px;background:var(--gold-bright)}
+
+  .mon-body{display:grid;grid-template-columns:1fr 210px;gap:0}
+  .scope{position:relative;min-height:300px;background:var(--mon-bg)}
+  .grid-bg{position:absolute;inset:0;
+    background-image:
+      repeating-linear-gradient(to right, var(--mon-grid-soft) 0 1px, transparent 1px 8px),
+      repeating-linear-gradient(to bottom, var(--mon-grid-soft) 0 1px, transparent 1px 8px),
+      repeating-linear-gradient(to right, var(--mon-grid) 0 1px, transparent 1px 40px),
+      repeating-linear-gradient(to bottom, var(--mon-grid) 0 1px, transparent 1px 40px);}
+  canvas#scope{position:absolute;inset:0;width:100%;height:100%}
+  .lead-tag{position:absolute;left:10px;top:8px;color:var(--ecg-trace);font-family:"Plus Jakarta Sans";
+    font-weight:700;font-size:13px;letter-spacing:.05em}
+  .pleth-tag{position:absolute;left:10px;bottom:8px;color:var(--pleth-trace);font-family:"Plus Jakarta Sans";
+    font-weight:700;font-size:12px;letter-spacing:.05em}
+
+  .vitals{background:#080d14;border-left:1px solid #142231;display:flex;flex-direction:column}
+  .vital{padding:10px 14px;border-bottom:1px solid #101a26}
+  .vital:last-child{border-bottom:0;flex:1}
+  .vital .vlab{font-family:"Plus Jakarta Sans";font-weight:700;font-size:11px;letter-spacing:.06em;
+    text-transform:uppercase;opacity:.85}
+  .vital .vrow{display:flex;align-items:baseline;gap:6px}
+  .vital .vnum{font-family:"Plus Jakarta Sans";font-weight:800;font-size:38px;line-height:1;
+    font-variant-numeric:tabular-nums}
+  .vital .vunit{font-family:"Plus Jakarta Sans";font-weight:600;font-size:12px;opacity:.8}
+  .v-hr .vlab,.v-hr .vnum{color:var(--ecg-trace)}
+  .v-spo2 .vlab,.v-spo2 .vnum{color:var(--pleth-trace)}
+  .v-abp .vlab,.v-abp .vnum{color:var(--abp-color)}
+  .v-rr .vlab,.v-rr .vnum{color:var(--rr-color)}
+  .v-hr{transition:background .12s ease}
+  .v-hr.beat{background:rgba(51,224,138,.16)}
+  .v-abp .sub{font-family:"Plus Jakarta Sans";font-size:12px;color:#9fb0c2;margin-top:2px}
+
+  .mon-foot{display:flex;gap:10px;align-items:center;padding:10px 14px;background:#0b121b;
+    border-top:1px solid #142231;flex-wrap:wrap}
+  .btn{font-family:"Plus Jakarta Sans";font-weight:700;font-size:14px;border-radius:4px;cursor:pointer;
+    border:1px solid var(--navy);background:var(--navy);color:#fff;padding:9px 16px}
+  .btn:hover{background:var(--navy-mid)}
+  .btn.ghost{background:transparent;border-color:#2a3b4f;color:#cdd9e5}
+  .btn.ghost:hover{background:#142231}
+  .mon-foot .hint{color:#7f93a6;font-family:"Plus Jakarta Sans";font-size:12px;margin-left:auto}
+
+  /* Walkthrough steps */
+  h2.sec{font-weight:800;color:var(--navy);font-size:22px;margin:34px 0 14px}
+  .step{border:1px solid var(--rule-soft);border-left:4px solid var(--gold);background:var(--white);
+    border-radius:4px;box-shadow:var(--card-shadow);margin:0 0 12px;overflow:hidden}
+  .step.done{border-color:var(--completed-bd);border-left-color:var(--completed-bd);background:var(--completed-bg)}
+  .step-btn{width:100%;text-align:left;background:transparent;border:0;cursor:pointer;
+    padding:15px 18px;display:flex;align-items:center;gap:12px;font-family:"Plus Jakarta Sans"}
+  .step-num{flex:0 0 auto;width:30px;height:30px;border-radius:99px;background:var(--gold);color:var(--navy);
+    font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+  .step.done .step-num{background:var(--completed-bd);color:#fff}
+  .step-title{font-weight:700;color:var(--navy);font-size:16px;flex:1}
+  .chev{flex:0 0 auto;color:var(--ink-muted);transition:transform .2s ease;font-size:18px}
+  .step-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+  .step-panel{padding:0 18px 18px 60px}
+  .step-panel p{margin:0 0 10px}
+  .pill{display:inline-block;border-radius:99px;padding:3px 11px;font-family:"Plus Jakarta Sans";
+    font-weight:700;font-size:11px;letter-spacing:.05em;text-transform:uppercase}
+  .pill.predict{background:#fff;border:1px solid var(--plum-text);color:var(--plum-text)}
+  .pill.case{background:#fff;border:1px solid var(--teal-text);color:var(--teal-text)}
+  .accent{color:var(--terra-text);font-weight:700}
+
+  /* Annotated strip */
+  .stripwrap{position:relative;background:var(--mon-bg);border:1px solid #0f1822;border-radius:4px;
+    margin:8px 0 4px;padding:6px}
+  canvas#strip{display:block;width:100%;height:150px}
+  .strip-cap{font-family:"Plus Jakarta Sans";font-size:12px;color:var(--ink-muted);margin:6px 0 0}
+
+  /* Decision */
+  .decision{border:1px solid var(--rule-soft);border-left:4px solid var(--teal-text);background:var(--white);
+    border-radius:4px;box-shadow:var(--card-shadow);padding:18px 20px}
+  .choices{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
+  .choice{font-family:"Plus Jakarta Sans";font-weight:700;font-size:15px;border-radius:4px;cursor:pointer;
+    border:1px solid var(--navy);background:#fff;color:var(--navy);padding:11px 18px}
+  .choice:hover{background:var(--completed-bg)}
+  .choice.right{background:var(--completed-bg);border-color:var(--completed-bd);color:var(--completed-bd)}
+  .choice.wrong{border-color:var(--rule);color:var(--ink-muted);opacity:.7}
+  .reveal{margin:14px 0 0;border:1px solid var(--rule-soft);background:var(--white);border-radius:4px;
+    box-shadow:var(--card-shadow);padding:14px 16px}
+  .reveal[hidden]{display:none}
+  .reveal .rlab{font-family:"Plus Jakarta Sans";font-weight:700;font-size:11px;letter-spacing:.06em;
+    text-transform:uppercase;color:var(--teal-text);margin:0 0 6px}
+
+  /* Reference table */
+  .reftable{width:100%;border-collapse:collapse;margin:6px 0 0;font-size:15px}
+  .reftable caption{text-align:left;font-family:"Plus Jakarta Sans";font-weight:600;color:var(--terra-text);
+    font-size:15px;margin:0 0 10px}
+  .reftable th,.reftable td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--rule-soft);vertical-align:top}
+  .reftable thead th{font-family:"Plus Jakarta Sans";font-weight:700;font-size:12px;letter-spacing:.04em;
+    text-transform:uppercase;color:var(--ink-muted);border-bottom:1px solid var(--rule)}
+  .reftable tbody th{font-weight:700;color:var(--navy)}
+  .reftable td .rate{font-variant-numeric:tabular-nums}
+
+  .footnote{color:var(--ink-muted);font-size:14px;margin-top:28px;border-top:1px solid var(--rule-faint);padding-top:14px}
+
+  @media (max-width:720px){
+    h1{font-size:27px}
+    .mon-body{grid-template-columns:1fr}
+    .vitals{flex-direction:row;flex-wrap:wrap;border-left:0;border-top:1px solid #142231}
+    .vital{flex:1 1 45%;border-bottom:1px solid #101a26}
+    .step-panel{padding-left:18px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .v-hr.beat{background:transparent}
+    .chev{transition:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#case">Skip to the case walkthrough</a>
+<main class="wrap">
+
+  <header>
+    <p class="eyebrow">Teaching Demonstration &middot; Cardiac Conduction &middot; MedMasters Collaborative</p>
+    <h1>Why is this heart beating at two rates at once?</h1>
+    <p class="subhead">The anatomy and physiology of the conduction system, taught through one patient in complete heart block</p>
+    <p class="usage">A ten minute teaching demonstration. Project this and talk through it. The monitor runs a live rhythm. Use Freeze to hold a still frame, then open each step as you build the conduction system from the SA node down. The two votes at the end are your application checks.</p>
+  </header>
+
+  <hr class="divider">
+
+  <section class="obj" aria-labelledby="obj-h">
+    <p class="lab" id="obj-h">Learning objective</p>
+    <p class="formal">Trace an electrical impulse through the heart's conduction system, name each structure, and predict what fails when one part of the path breaks.</p>
+    <p class="trans"><span class="tag">In this case</span>Find where Jack's signal stops, and explain why his atria run near 80 while his ventricles run near 38 and he fainted in his garden.</p>
+  </section>
+
+  <h2 class="sec" id="monitor-h">The patient, right now</h2>
+  <p class="mon-caption">Jack, 72. Fainted in his garden yesterday (syncope). Bedside monitor &middot; Lead II</p>
+
+  <section class="monitor" aria-labelledby="monitor-h" aria-describedby="scope-desc">
+    <div class="mon-top">
+      <span class="id">JACK</span>
+      <span>72 M &middot; Bed 4 &middot; post-syncope</span>
+      <span class="alarm"><span class="dot" aria-hidden="true"></span>Brady &middot; HR low</span>
+      <span class="clock" id="clock" aria-hidden="true">00:00:00</span>
+    </div>
+    <div class="mon-body">
+      <div class="scope">
+        <div class="grid-bg" aria-hidden="true"></div>
+        <canvas id="scope"></canvas>
+        <span class="lead-tag" aria-hidden="true">II</span>
+        <span class="pleth-tag" aria-hidden="true">Pleth</span>
+        <p id="scope-desc" class="skip">Live electrocardiogram showing third degree atrioventricular block. P waves occur at about 80 per minute and QRS complexes at about 38 per minute, with no fixed relationship between them. The lower plethysmograph trace pulses with the ventricular rate of 38.</p>
+      </div>
+      <div class="vitals" aria-label="Vital signs">
+        <div class="vital v-hr" id="hrTile">
+          <span class="vlab">HR</span>
+          <div class="vrow"><span class="vnum">38</span><span class="vunit">bpm</span></div>
+        </div>
+        <div class="vital v-spo2">
+          <span class="vlab">SpO2</span>
+          <div class="vrow"><span class="vnum">95</span><span class="vunit">%</span></div>
+        </div>
+        <div class="vital v-abp">
+          <span class="vlab">NIBP</span>
+          <div class="vrow"><span class="vnum">86/54</span></div>
+          <div class="sub">MAP 65</div>
+        </div>
+        <div class="vital v-rr">
+          <span class="vlab">RR</span>
+          <div class="vrow"><span class="vnum">18</span><span class="vunit">/min</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="mon-foot">
+      <button class="btn ghost" id="freezeBtn" aria-pressed="false">Freeze</button>
+      <span class="hint">Atria near 80, ventricles near 38, dissociated</span>
+    </div>
+  </section>
+
+  <h2 class="sec" id="case">Work the case</h2>
+
+  <!-- Step 1 -->
+  <div class="step" data-step>
+    <button class="step-btn ui" aria-expanded="false" aria-controls="p1">
+      <span class="step-num" aria-hidden="true">1</span>
+      <span class="step-title">The puzzle</span>
+      <span class="chev" aria-hidden="true">&#9662;</span>
+    </button>
+    <div class="step-panel" id="p1" hidden>
+      <p><span class="pill predict">Predict first</span></p>
+      <p>The atria are firing near 80. The ventricles are firing near 38. Both rates are regular, but they are unrelated. Before you read on, commit to an answer: how can the top and the bottom of one heart run at two different rates at the same time?</p>
+    </div>
+  </div>
+
+  <!-- Step 2 -->
+  <div class="step" data-step>
+    <button class="step-btn ui" aria-expanded="false" aria-controls="p2">
+      <span class="step-num" aria-hidden="true">2</span>
+      <span class="step-title">Normal traffic: one signal runs the whole heart</span>
+      <span class="chev" aria-hidden="true">&#9662;</span>
+    </button>
+    <div class="step-panel" id="p2" hidden>
+      <p>Picture a two story house. The atria live upstairs, the ventricles downstairs, and between the floors is a solid slab: the <span class="accent">cardiac fibrous skeleton</span>, a ring of dense irregular connective tissue that anchors the valves and is electrically dead. No signal crosses it anywhere. The only way down is a single staircase with a door at the top.</p>
+      <p>One normal beat, naming every part. The <span class="accent">SA node</span> in the wall of the right atrium fires first and sets the pace. It sweeps both atria, they contract, and that shows on the monitor as the <span class="accent">P wave</span>. Bump means atria firing.</p>
+      <p>The signal reaches the door, the <span class="accent">AV node</span>, which opens slowly on purpose. That built-in pause of about a tenth of a second lets the atria finish loading the ventricles before the bottom of the heart fires. The delay is a feature, not a flaw.</p>
+      <p>Then the door opens and the signal runs down the staircase, the <span class="accent">bundle of His</span>. It splits into the <span class="accent">right and left bundle branches</span> along the <span class="accent">interventricular septum</span>, then spreads through the fine wiring of the <span class="accent">Purkinje fibers</span> into ventricular muscle. The ventricles fire hard from the apex upward. That tall spike is the <span class="accent">QRS</span>. Spike means ventricles firing.</p>
+    </div>
+  </div>
+
+  <!-- Step 3: automaticity -->
+  <div class="step" data-step>
+    <button class="step-btn ui" aria-expanded="false" aria-controls="p6">
+      <span class="step-num" aria-hidden="true">3</span>
+      <span class="step-title">Every floor has its own clock</span>
+      <span class="chev" aria-hidden="true">&#9662;</span>
+    </button>
+    <div class="step-panel" id="p6" hidden>
+      <p>Here is the physiology that solves the case. The conduction system is built from <span class="accent">nodal cells</span>, not muscle. They do not contract. They have no stable resting membrane potential, so they slowly drift up to threshold and fire on their own. That is <span class="accent">automaticity</span>, and every level has it, with its own intrinsic rate:</p>
+      <p>The <span class="accent">SA node</span> fires about 60 to 100 a minute. The <span class="accent">AV node</span> and <span class="accent">bundle of His</span> pace about 40 to 55. The <span class="accent">Purkinje fibers</span> and ventricular muscle pace about 25 to 40. The lower in the system, the slower the clock.</p>
+      <p>So why do we normally only feel the SA node? Because it is the fastest, and the fastest clock keeps resetting all the slower ones before they ever fire on their own. The downstairs clock is always ticking. It just never gets a turn.</p>
+      <p>The rule that matters for Jack: if the fastest clock stops reaching a floor, that floor stops waiting and runs on its own backup. We call that an <span class="accent">escape rhythm</span>. The next clock in line takes over.</p>
+    </div>
+  </div>
+
+  <!-- Step 4 -->
+  <div class="step" data-step>
+    <button class="step-btn ui" aria-expanded="false" aria-controls="p3">
+      <span class="step-num" aria-hidden="true">4</span>
+      <span class="step-title">The break: the door is shut</span>
+      <span class="chev" aria-hidden="true">&#9662;</span>
+    </button>
+    <div class="step-panel" id="p3" hidden>
+      <p>In third degree (complete) block the AV door is closed. Atrial signals reach it and stop. The SA node does not know this, so the atria keep firing near 80. That is why the P waves keep marching across the screen no matter what the ventricles do.</p>
+      <p><span class="pill case">Clinical thread</span></p>
+      <p>The AV node is fed by the AV nodal artery, a branch of the <span class="accent">right coronary artery</span> in most people. A right coronary occlusion (an inferior heart attack) can starve the node and produce exactly this picture. The anatomy of the blood supply predicts the rhythm.</p>
+    </div>
+  </div>
+
+  <!-- Step 5 -->
+  <div class="step" data-step>
+    <button class="step-btn ui" aria-expanded="false" aria-controls="p4">
+      <span class="step-num" aria-hidden="true">5</span>
+      <span class="step-title">The backup: the ventricles escape</span>
+      <span class="chev" aria-hidden="true">&#9662;</span>
+    </button>
+    <div class="step-panel" id="p4" hidden>
+      <p>Cut off from above, the ventricles fall back on their own pacemaker cells lower in the system. These cells are slower, so the ventricles escape at roughly 20 to 40. Jack lands at 38. Each of those beats is a QRS complex.</p>
+      <p>Now the atria and the ventricles run on separate clocks. That is the <span class="accent">dissociation</span>: P waves drift through the QRS complexes with no fixed relationship. Watch the strip below. The P to P spacing is constant and the R to R spacing is constant, but they do not line up.</p>
+      <div class="stripwrap">
+        <canvas id="strip" aria-hidden="true"></canvas>
+      </div>
+      <p class="strip-cap">Frozen Lead II. P waves (atrial, regular) march independently of the QRS complexes (ventricular escape, regular). Two regular rhythms, no relationship.</p>
+    </div>
+  </div>
+
+  <!-- Step 6 -->
+  <div class="step" data-step>
+    <button class="step-btn ui" aria-expanded="false" aria-controls="p5">
+      <span class="step-num" aria-hidden="true">6</span>
+      <span class="step-title">Why the vitals look like this</span>
+      <span class="chev" aria-hidden="true">&#9662;</span>
+    </button>
+    <div class="step-panel" id="p5" hidden>
+      <p>Only ventricular beats eject blood, so the pulse and the SpO2 waveform track 38, not 80. A rate of 38 drops cardiac output, the brain is underperfused, and the patient feels lightheaded and close to fainting.</p>
+      <p>The monitor is showing you a perfusion problem that was caused by an electrical one. Anatomy and physiology, read straight off the bedside.</p>
+    </div>
+  </div>
+
+  <h2 class="sec" id="decide">Your call</h2>
+
+  <section class="decision" aria-labelledby="decide1-h" style="margin:0 0 14px">
+    <p class="pill case" style="margin:0 0 10px">Application 1</p>
+    <p id="decide1-h" style="font-family:'Plus Jakarta Sans';font-weight:700;color:var(--navy);font-size:17px;margin:0">The backup rate tells you where the break is. Jack escapes at 38. Is his block more likely high or low?</p>
+    <div class="choices" role="group" aria-label="Block location options">
+      <button class="choice" data-correct="false">High, at the AV node</button>
+      <button class="choice" data-correct="true">Low, in the His-Purkinje system</button>
+    </div>
+    <div class="reveal" hidden aria-live="polite">
+      <p class="rlab">The answer</p>
+      <p style="margin:0"><span class="accent">Low.</span> A high block, right at the AV node, leaves a faster junctional backup of about 40 to 55. A low block, down in the His-Purkinje system, leaves only the slow ventricular backup of about 25 to 40. Jack's 38 falls in the low range, so his rate is pointing you to where in the path the failure actually lives.</p>
+    </div>
+  </section>
+
+  <section class="decision" aria-labelledby="decide2-h">
+    <p class="pill case" style="margin:0 0 10px">Application 2</p>
+    <p id="decide2-h" style="font-family:'Plus Jakarta Sans';font-weight:700;color:var(--navy);font-size:17px;margin:0">You can place one pacing wire. Where does it belong?</p>
+    <div class="choices" role="group" aria-label="Pacing wire placement options">
+      <button class="choice" data-correct="false">Atrium</button>
+      <button class="choice" data-correct="false">AV node</button>
+      <button class="choice" data-correct="true">Ventricle</button>
+    </div>
+    <div class="reveal" hidden aria-live="polite">
+      <p class="rlab">The answer</p>
+      <p style="margin:0">The <span class="accent">ventricle</span>, at the right ventricular apex. The break is below the AV node, so pacing the atria changes nothing, the signal still cannot get downstairs. You have to drive the ventricles directly. That is exactly what a transvenous or permanent pacemaker does: it becomes an artificial route past the broken door.</p>
+    </div>
+  </section>
+
+  <h2 class="sec" id="ref">Quick reference: the mapping</h2>
+  <table class="reftable">
+    <caption>The building, the real structure, and the backup clock each level can run.</caption>
+    <thead>
+      <tr><th scope="col">In the house</th><th scope="col">Real structure</th><th scope="col">Intrinsic rate</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">The spark upstairs</th><td>SA node, at the junction of the superior vena cava and right atrium</td><td><span class="rate">60 to 100</span></td></tr>
+      <tr><th scope="row">The floor slab</th><td>Cardiac fibrous skeleton (insulator, no conduction)</td><td><span class="rate">none</span></td></tr>
+      <tr><th scope="row">The door</th><td>AV node, at the base of the interatrial septum above the tricuspid valve</td><td><span class="rate">40 to 55</span></td></tr>
+      <tr><th scope="row">The staircase</th><td>Bundle of His, into the right and left bundle branches along the interventricular septum</td><td><span class="rate">40 to 55</span></td></tr>
+      <tr><th scope="row">The ground floor wiring</th><td>Purkinje fibers into ventricular muscle</td><td><span class="rate">25 to 40</span></td></tr>
+    </tbody>
+  </table>
+
+  <p class="footnote">That is the whole goal. Trace any beat from the SA node spark, through the atria, down through the AV node door and the His-Purkinje staircase to the ventricles, and when something breaks you can predict both what the rhythm will do and where the problem sits. You read Jack's heart not by memorizing a strip, but by understanding the building. Built as a teaching demonstration. The ECG trace color follows conventional monitor coloring and is set in one CSS variable (--ecg-trace) if you want to bring it fully into the palette. Reduced motion settings replace the live sweep with a static strip.</p>
+
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- Waveform model: third degree AV block ---- */
+  var ATRIAL_RATE = 80, VENT_RATE = 38;
+  var atrialPeriod = 60/ATRIAL_RATE;       // ~0.75 s
+  var ventPeriod   = 60/VENT_RATE;         // ~1.579 s
+  var ventOffset   = 0.34;                 // phase so QRS and P start unaligned
+
+  function gauss(x, mu, sig){ var d=(x-mu)/sig; return Math.exp(-0.5*d*d); }
+  function mod(a,m){ return ((a%m)+m)%m; }
+
+  function atrialV(t){                       // P waves
+    var ph = mod(t, atrialPeriod);
+    return 0.17*gauss(ph, 0.12, 0.024);
+  }
+  function ventV(t){                          // QRS + T
+    var ph = mod(t - ventOffset, ventPeriod);
+    var v = 0;
+    v += -0.09*gauss(ph, 0.050, 0.011);     // Q
+    v +=  1.05*gauss(ph, 0.078, 0.011);     // R
+    v += -0.24*gauss(ph, 0.110, 0.014);     // S
+    v +=  0.24*gauss(ph, 0.340, 0.050);     // T
+    return v;
+  }
+  function ecgV(t){ return atrialV(t) + ventV(t); }
+  function plethV(t){                         // perfusion pulse, ventricular rate
+    var ph = mod(t - ventOffset - 0.07, ventPeriod);
+    var p = 1.0*gauss(ph, 0.20, 0.085) + 0.30*gauss(ph, 0.46, 0.075);
+    return p;
+  }
+
+  /* ---- Live monitor canvas ---- */
+  var canvas = document.getElementById('scope');
+  var ctx = canvas.getContext('2d');
+  var W=0, H=0, dpr = window.devicePixelRatio || 1;
+  var secAcross = 5.0, pps = 1;
+  var laneE = {base:0, gain:1}, laneP = {base:0, gain:1};
+
+  function sizeCanvas(){
+    var r = canvas.getBoundingClientRect();
+    W = Math.max(200, Math.floor(r.width));
+    H = Math.max(200, Math.floor(r.height));
+    canvas.width = Math.floor(W*dpr);
+    canvas.height = Math.floor(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    pps = W/secAcross;
+    laneE.base = H*0.40; laneE.gain = H*0.26;
+    laneP.base = H*0.85; laneP.gain = H*0.11;
+    lastX = null;
+    ctx.clearRect(0,0,W,H);
+    if(reduce){ drawStatic(); }
+  }
+
+  function eraseAhead(x){
+    var gap = 16;
+    ctx.clearRect(x, 0, gap, H);
+    if(x+gap > W){ ctx.clearRect(0, 0, (x+gap)-W, H); }
+  }
+
+  var ecgTime = 0, lastTs = null, lastX=null, lastYe=0, lastYp=0, lastVentIdx = -1;
+  var paused = false;
+
+  function drawStep(t1){
+    var x1 = mod(t1*pps, W);
+    var ye = laneE.base - ecgV(t1)*laneE.gain;
+    var yp = laneP.base - plethV(t1)*laneP.gain;
+    eraseAhead(x1);
+    if(lastX !== null && x1 < lastX){ lastX = null; } // wrapped, do not connect across
+    if(lastX !== null){
+      ctx.lineCap='round'; ctx.lineJoin='round';
+      ctx.strokeStyle = getCss('--ecg-trace'); ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(lastX, lastYe); ctx.lineTo(x1, ye); ctx.stroke();
+      ctx.strokeStyle = getCss('--pleth-trace'); ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(lastX, lastYp); ctx.lineTo(x1, yp); ctx.stroke();
+    }
+    lastX = x1; lastYe = ye; lastYp = yp;
+  }
+
+  function getCss(name){
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+
+  function drawStatic(){
+    ctx.clearRect(0,0,W,H);
+    ctx.lineCap='round'; ctx.lineJoin='round';
+    ctx.strokeStyle = getCss('--ecg-trace'); ctx.lineWidth = 1.8; ctx.beginPath();
+    for(var x=0;x<=W;x++){ var t=x/pps; var y=laneE.base-ecgV(t)*laneE.gain; if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y); }
+    ctx.stroke();
+    ctx.strokeStyle = getCss('--pleth-trace'); ctx.lineWidth = 1.8; ctx.beginPath();
+    for(var x2=0;x2<=W;x2++){ var t2=x2/pps; var y2=laneP.base-plethV(t2)*laneP.gain; if(x2===0)ctx.moveTo(x2,y2);else ctx.lineTo(x2,y2); }
+    ctx.stroke();
+  }
+
+  var hrTile = document.getElementById('hrTile');
+  function pulseHR(){
+    if(reduce) return;
+    hrTile.classList.add('beat');
+    setTimeout(function(){ hrTile.classList.remove('beat'); }, 110);
+  }
+
+  function frame(ts){
+    if(paused || reduce){ requestAnimationFrame(frame); return; }
+    if(lastTs===null) lastTs=ts;
+    var dt=(ts-lastTs)/1000; lastTs=ts;
+    if(dt>0.12) dt=0.12;
+    var step=1/250, remaining=dt;
+    while(remaining>0){
+      var d=Math.min(step,remaining); remaining-=d;
+      ecgTime+=d;
+      drawStep(ecgTime);
+      var vi=Math.floor((ecgTime-ventOffset)/ventPeriod);
+      if(vi!==lastVentIdx){ lastVentIdx=vi; pulseHR(); }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* Freeze / resume */
+  var freezeBtn=document.getElementById('freezeBtn');
+  freezeBtn.addEventListener('click', function(){
+    paused=!paused;
+    freezeBtn.textContent = paused ? 'Resume' : 'Freeze';
+    freezeBtn.setAttribute('aria-pressed', paused ? 'true':'false');
+    if(!paused) lastTs=null;
+  });
+
+  /* Live clock */
+  var clk=document.getElementById('clock');
+  function tick(){ var n=new Date(); clk.textContent=n.toTimeString().slice(0,8); }
+  tick(); setInterval(tick,1000);
+
+  window.addEventListener('resize', sizeCanvas);
+  sizeCanvas();
+  requestAnimationFrame(frame);
+
+  /* ---- Annotated frozen strip (built when step 4 opens) ---- */
+  var stripDrawn=false;
+  function drawStrip(){
+    var c=document.getElementById('strip'); if(!c) return;
+    var sctx=c.getContext('2d');
+    var r=c.getBoundingClientRect();
+    var sw=Math.floor(r.width), sh=Math.floor(r.height);
+    c.width=Math.floor(sw*dpr); c.height=Math.floor(sh*dpr);
+    sctx.setTransform(dpr,0,0,dpr,0,0);
+    var span=6.0, spps=sw/span, base=sh*0.56, gain=sh*0.30;
+    sctx.clearRect(0,0,sw,sh);
+    // trace
+    sctx.lineCap='round'; sctx.lineJoin='round';
+    sctx.strokeStyle=getCss('--ecg-trace'); sctx.lineWidth=1.8; sctx.beginPath();
+    for(var x=0;x<=sw;x++){ var t=x/spps; var y=base-ecgV(t)*gain; if(x===0)sctx.moveTo(x,y);else sctx.lineTo(x,y); }
+    sctx.stroke();
+    // P labels (atrial)
+    sctx.fillStyle=getCss('--pleth-trace');
+    sctx.font='700 12px "Plus Jakarta Sans", sans-serif';
+    sctx.textAlign='center';
+    for(var k=0;;k++){
+      var pc=k*atrialPeriod+0.12;
+      if(pc>span) break;
+      var px=pc*spps;
+      sctx.fillText('P', px, 16);
+      sctx.beginPath(); sctx.moveTo(px, 20); sctx.lineTo(px, base-0.17*gain-3); sctx.globalAlpha=.5; sctx.strokeStyle=getCss('--pleth-trace'); sctx.lineWidth=1; sctx.stroke(); sctx.globalAlpha=1;
+    }
+    // QRS labels (ventricular)
+    sctx.fillStyle=getCss('--ecg-trace');
+    for(var j=0;;j++){
+      var qc=ventOffset+j*ventPeriod+0.078;
+      if(qc>span) break;
+      var qx=qc*spps;
+      sctx.fillText('QRS', qx, sh-6);
+    }
+    stripDrawn=true;
+  }
+
+  /* ---- Collapsible steps ---- */
+  document.querySelectorAll('.step-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var panel=document.getElementById(btn.getAttribute('aria-controls'));
+      var open=btn.getAttribute('aria-expanded')==='true';
+      btn.setAttribute('aria-expanded', open?'false':'true');
+      if(open){ panel.hidden=true; }
+      else{
+        panel.hidden=false;
+        btn.closest('.step').classList.add('done');
+        if(panel.id==='p4'){ requestAnimationFrame(drawStrip); }
+      }
+    });
+  });
+  window.addEventListener('resize', function(){ if(stripDrawn) drawStrip(); });
+
+  /* ---- Decisions (scoped per group, supports multiple) ---- */
+  document.querySelectorAll('.decision').forEach(function(group){
+    var reveal=group.querySelector('.reveal');
+    group.querySelectorAll('.choice').forEach(function(b){
+      b.addEventListener('click', function(){
+        group.querySelectorAll('.choice').forEach(function(x){
+          x.classList.remove('right','wrong');
+          x.classList.add(x.getAttribute('data-correct')==='true'?'right':'wrong');
+        });
+        if(reveal) reveal.hidden=false;
+      });
+    });
+  });
+})();
+
+/* ---- iframe height sender (Kajabi / Canvas) ---- */
+(function(){
+  function sendHeight(){
+    var h=document.documentElement.scrollHeight;
+    parent.postMessage({ id:'cardiac-conduction-demo', frameHeight:h }, '*');
+  }
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+  if(window.ResizeObserver){ new ResizeObserver(sendHeight).observe(document.body); }
+  setTimeout(sendHeight, 400);
+})();
+</script>
+</body>
+</html>

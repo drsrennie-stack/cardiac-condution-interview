@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cardiac Conduction &middot; Human A&amp;P Lecture Slides</title>
+<meta name="description" content="Lecture slides on the cardiac conduction system, anatomy and physiology, taught through one patient in complete heart block. MCAS palette, print-ready.">
+<style>
+@import url('https://cdn.jsdelivr.net/npm/@fontsource-variable/plus-jakarta-sans/index.css');
+* { box-sizing: border-box; } html, body { margin: 0; padding: 0; font-size: 16px; line-height: 1.5; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+body { font-family: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif; background: #FAFAF9; color: #0B1530; }
+img { max-width: 100%; display: block; } a { color: inherit; }
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 3px solid #8B3A2E; outline-offset: 3px; border-radius: 4px; }
+.skip-link { position: absolute; top: -100px; left: 8px; background: #0B1530; color: #FAFAF9; padding: 12px 20px; text-decoration: none; font-size: 13px; font-weight: 700; border-radius: 4px; z-index: 9999; letter-spacing: 0.04em; }
+.skip-link:focus { top: 8px; }
+.site-header, .lecture-hero, .deck, .footer-section { padding-left: max(24px, 3vw); padding-right: max(24px, 3vw); }
+.site-header { background: #FFFFFF; padding-top: 18px; padding-bottom: 14px; }
+.site-logo { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; }
+.site-logo svg { height: 46px; width: auto; display: block; }
+.logo-text { display: flex; flex-direction: column; gap: 2px; }
+.logo-title { font-size: 21px; font-weight: 800; color: #0B1530; line-height: 1; }
+.logo-title .logo-accent { color: #8B3A2E; }
+.logo-sub { font-size: 10px; font-weight: 700; letter-spacing: 0.20em; text-transform: uppercase; opacity: 0.72; }
+.lecture-hero { background: #FFFFFF; padding-top: 18px; padding-bottom: 22px; }
+.hero-eyebrow { font-size: 10.5px; font-weight: 700; color: #8B3A2E; letter-spacing: 0.28em; text-transform: uppercase; margin-bottom: 10px; }
+.hero-headline { font-size: clamp(26px, 3.4vw, 38px); font-weight: 800; color: #0B1530; line-height: 1.06; margin: 0 0 10px; }
+.hero-headline .accent { color: #8B3A2E; }
+.hero-subhead { font-size: 14.5px; color: #0B1530; line-height: 1.55; opacity: 0.84; margin: 0; max-width: 820px; }
+.hero-actions { margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; }
+.hero-actions button { background: #0B1530; color: #FFFFFF; border: none; padding: 9px 16px; border-radius: 4px; font-family: inherit; font-size: 10.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer; }
+.hero-actions button:hover { background: #142A36; }
+.hero-actions button.ghost { background: transparent; color: #0B1530; border: 1px solid rgba(11, 21, 48, 0.30); }
+.hero-actions button.ghost:hover { background: #FAFAF9; border-color: #8B3A2E; color: #8B3A2E; }
+.deck { padding-top: 28px; padding-bottom: 36px; max-width: 1400px; margin: 0 auto; }
+.slide { background: #FFFFFF; border: 1px solid rgba(11, 21, 48, 0.14); border-radius: 10px; box-shadow: 0 1px 3px rgba(11, 21, 48, 0.06); margin-bottom: 22px; overflow: hidden; scroll-margin-top: 24px; transition: transform 200ms ease, box-shadow 200ms ease; }
+.slide:hover, .slide:focus-within { transform: translateY(-2px); box-shadow: 0 8px 16px rgba(11, 21, 48, 0.10); }
+.slide-header { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px; padding: 16px 22px; background: #FAFAF9; border-bottom: 1px solid rgba(11, 21, 48, 0.14); }
+.slide-num { font-size: 30px; font-weight: 800; color: #8B3A2E; line-height: 1; min-width: 48px; }
+.slide-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 0.20em; text-transform: uppercase; color: #0B1530; opacity: 0.62; margin: 0 0 4px; }
+.slide-title { font-size: clamp(18px, 2.2vw, 24px); font-weight: 800; color: #0B1530; line-height: 1.2; margin: 0; }
+.slide-meta { font-size: 11px; font-weight: 700; color: #8B3A2E; letter-spacing: 0.10em; text-transform: uppercase; }
+.slide-body { display: grid; grid-template-columns: minmax(280px, 360px) 1fr; }
+.slide-content { padding: 22px; border-right: 1px solid rgba(11, 21, 48, 0.10); background: #FFFFFF; min-width: 0; }
+.slide-content h3 { font-size: 12px; font-weight: 700; letter-spacing: 0.20em; text-transform: uppercase; color: #8B3A2E; margin: 0 0 14px; }
+.slide-content ul { margin: 0; padding: 0; list-style: none; }
+.slide-content li { font-size: 14px; line-height: 1.55; color: #0B1530; padding: 4px 0 4px 16px; position: relative; }
+.slide-content li::before { content: ""; position: absolute; left: 2px; top: 12px; width: 6px; height: 6px; background: #8B3A2E; border-radius: 50%; }
+.slide-content li strong { color: #0B1530; font-weight: 800; }
+.slide-content .prompt { margin-top: 18px; padding: 12px 14px; background: #FAFAF9; border-left: 3px solid #C9A14A; border-radius: 4px; font-size: 13px; line-height: 1.5; }
+.slide-content .prompt strong { color: #8B3A2E; }
+.info-slide .slide-body { grid-template-columns: 1fr; }
+.info-slide .slide-content { border-right: none; padding: 28px 32px 32px; }
+.info-slide .slide-content ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 6px 32px; max-width: 1100px; }
+.info-slide .slide-content li { font-size: 16px; padding: 6px 0 6px 18px; }
+.info-slide .slide-content li::before { top: 14px; width: 7px; height: 7px; }
+.info-slide .takeaway { margin-top: 22px; padding: 14px 18px; background: #FAFAF9; border-left: 3px solid #8B3A2E; border-radius: 4px; font-size: 14px; line-height: 1.55; max-width: 980px; }
+.info-slide .takeaway strong { color: #8B3A2E; }
+.title-slide .slide-body { grid-template-columns: 1fr 1fr; }
+.title-slide .tree-col { display: flex; align-items: center; justify-content: center; background: #FAFAF9; padding: 26px 22px; }
+.tree { width: 100%; max-width: 460px; display: flex; flex-direction: column; gap: 16px; }
+.tree-root { text-align: center; background: #0B1530; color: #FAFAF9; padding: 10px 14px; border-radius: 6px; font-size: 13.5px; font-weight: 800; }
+.tree-branches { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tree-branch { background: #FFFFFF; border: 1px solid rgba(11, 21, 48, 0.16); border-top: 3px solid #8B3A2E; border-radius: 6px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+.tree-branch.alt { border-top-color: #C9A14A; }
+.tree-branch h4 { font-size: 12px; font-weight: 800; margin: 0; }
+.tree-branch .subtype { font-size: 11px; padding: 2px 0 2px 10px; position: relative; line-height: 1.4; }
+.tree-branch .subtype::before { content: ""; position: absolute; left: 0; top: 9px; width: 4px; height: 4px; background: #8B3A2E; border-radius: 50%; }
+.tree-branch.alt .subtype::before { background: #C9A14A; }
+
+/* Static figure column (replaces the drawing canvas) */
+.figure-col { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-width: 0;
+  background: linear-gradient(rgba(11,21,48,0.04) 1px, transparent 1px) 0 0/24px 24px, linear-gradient(90deg, rgba(11,21,48,0.04) 1px, transparent 1px) 0 0/24px 24px, #FFFFFF;
+  padding: 24px; }
+.figure-col svg { width: 100%; height: auto; max-width: 540px; display: block; }
+.figure-cap { font-size: 12px; line-height: 1.5; color: #0B1530; opacity: 0.78; max-width: 540px; text-align: center; margin: 0; }
+.figure-cap strong { color: #8B3A2E; opacity: 1; }
+
+/* Vitals readout panel */
+.vitals-panel { width: 100%; max-width: 460px; border: 1px solid rgba(11,21,48,0.16); border-radius: 8px; overflow: hidden; }
+.vitals-top { display: flex; align-items: center; gap: 10px; padding: 9px 14px; background: #0B1530; color: #FAFAF9; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; }
+.vitals-top .alarm { margin-left: auto; background: #8B3A2E; color: #FFFFFF; padding: 2px 9px; border-radius: 99px; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; }
+.vitals-grid { display: grid; grid-template-columns: 1fr 1fr; }
+.vitals-grid .v { padding: 12px 14px; border-top: 1px solid rgba(11,21,48,0.10); border-right: 1px solid rgba(11,21,48,0.10); }
+.vitals-grid .v:nth-child(2n) { border-right: none; }
+.vitals-grid .vlab { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #8B3A2E; }
+.vitals-grid .vnum { font-size: 26px; font-weight: 800; color: #0B1530; line-height: 1.1; }
+.vitals-grid .vnum span { font-size: 12px; font-weight: 700; opacity: 0.7; }
+
+/* Reference table */
+.ratetable { width: 100%; border-collapse: collapse; margin: 8px 0 0; font-size: 14px; }
+.ratetable caption { text-align: left; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #8B3A2E; margin: 0 0 10px; }
+.ratetable th, .ratetable td { text-align: left; padding: 8px 12px; border-bottom: 1px solid rgba(11,21,48,0.12); vertical-align: top; }
+.ratetable thead th { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #0B1530; opacity: 0.65; }
+.ratetable tbody th { font-weight: 800; color: #0B1530; }
+.ratetable td.rate { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.footer-section { background: #060A18; padding-top: 22px; padding-bottom: 18px; text-align: center; }
+.footer-section p { margin: 0; }
+.footer-byline { font-size: 10.5px; font-weight: 700; color: #C9A14A; letter-spacing: 0.18em; text-transform: uppercase; }
+.footer-meta { font-size: 11.5px; color: #FAFAF9; opacity: 0.78; margin-top: 6px; }
+.footer-meta a { color: #C9A14A; text-decoration: underline; }
+
+@media (max-width: 900px) { .slide-body { grid-template-columns: 1fr; } .slide-content { border-right: none; border-bottom: 1px solid rgba(11, 21, 48, 0.10); } .title-slide .slide-body { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .slide-header { grid-template-columns: auto 1fr; } .slide-meta { display: none; } .hero-headline { font-size: 26px; } .tree-branches { grid-template-columns: 1fr; } .vitals-grid { grid-template-columns: 1fr; } }
+@media print {
+  @page { size: letter portrait; margin: 0.45in; }
+  body { background: #FFFFFF !important; color: #0B1530; font-size: 10.5pt; }
+  .site-header, .footer-section, .hero-actions, .skip-link, .slide-print-btn { display: none !important; }
+  .lecture-hero { padding: 0 0 10px !important; background: #FFFFFF !important; border-bottom: 2px solid #0B1530; margin-bottom: 14px; }
+  .hero-eyebrow { font-size: 8.5pt; }
+  .hero-headline { font-size: 17pt; line-height: 1.15; }
+  .hero-subhead { font-size: 9.5pt; max-width: none; }
+  .deck { padding: 0 !important; max-width: none !important; }
+  .slide { page-break-before: always; page-break-inside: avoid; box-shadow: none !important; border: none !important; margin: 0 !important; transform: none !important; background: #FFFFFF !important; }
+  .slide:first-of-type { page-break-before: avoid; }
+  .slide:hover, .slide:focus-within { transform: none !important; }
+  .slide-header { background: #FFFFFF !important; padding: 0 0 6px !important; border-bottom: 1px solid #0B1530 !important; gap: 12px; }
+  .slide-num { font-size: 16pt; min-width: 36px; }
+  .slide-title { font-size: 14pt; }
+  .slide-eyebrow { font-size: 7.5pt; margin-bottom: 2px; }
+  .slide-meta { display: none !important; }
+  .slide-body { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 14px; }
+  .info-slide .slide-body, .title-slide .slide-body { grid-template-columns: 1fr 1fr !important; }
+  .slide-content { padding: 8px 0 6px !important; border: none !important; background: #FFFFFF !important; }
+  .slide-content h3 { font-size: 9pt; margin: 6px 0 4px; }
+  .slide-content ul { display: block !important; }
+  .slide-content li { font-size: 9.5pt; padding: 1px 0 1px 14px; line-height: 1.4; break-inside: avoid; }
+  .slide-content li::before { top: 9px; }
+  .slide-content .prompt { background: #FFFFFF !important; border-left: 3px solid #8B3A2E !important; padding: 6px 10px; font-size: 8.5pt; margin-top: 8px; break-inside: avoid; }
+  .figure-col { background: #FFFFFF !important; padding: 0 !important; break-inside: avoid; }
+  .figure-col svg { max-width: 3.6in; }
+  .info-slide .takeaway { background: #FFFFFF !important; border-left: 3px solid #8B3A2E !important; font-size: 9.5pt; padding: 8px 12px; margin-top: 8px; }
+  .title-slide .tree-col { background: #FFFFFF !important; padding: 0 !important; }
+  .tree-root { background: #0B1530 !important; color: #FFFFFF !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .vitals-top { background: #0B1530 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body.print-single .slide { display: none !important; }
+  body.print-single .slide.print-target { display: block !important; page-break-before: avoid !important; }
+  body.print-single .lecture-hero { display: none !important; }
+}
+.slide-print-btn { background: transparent; border: 1px solid rgba(11, 21, 48, 0.22); border-radius: 4px; padding: 4px 10px; font-family: inherit; font-size: 9.5px; font-weight: 700; letter-spacing: 0.10em; text-transform: uppercase; color: #0B1530; cursor: pointer; opacity: 0; transition: opacity 200ms ease, border-color 200ms ease, color 200ms ease; }
+.slide:hover .slide-print-btn, .slide:focus-within .slide-print-btn, .slide-print-btn:focus-visible { opacity: 0.85; }
+.slide-print-btn:hover { border-color: #8B3A2E; color: #8B3A2E; opacity: 1; }
+@media (max-width: 560px) { .slide-print-btn { opacity: 0.7; padding: 3px 8px; font-size: 9px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } html { scroll-behavior: auto; } .slide:hover { transform: none; } }
+</style>
+</head>
+<body>
+<a href="#deck" class="skip-link">Skip to slides</a>
+<header class="site-header">
+  <a href="index.html" class="site-logo" target="_top" aria-label="Course home">
+    <svg viewBox="40 10 125 148" role="img" aria-hidden="true" focusable="false">
+      <g transform="translate(0, 18)">
+        <g transform="translate(60, 0) rotate(8 0 130)"><circle cx="0" cy="20" r="10" fill="#0B1530"/><path d="M 0,32 C -10,32 -16,36 -16,42 C -16,55 -13,68 -11,82 C -10,100 -12,118 -14,130 L 14,130 C 12,118 10,100 11,82 C 13,68 16,55 16,42 C 16,36 10,32 0,32 Z" fill="#0B1530"/></g>
+        <g transform="translate(100, 0)"><circle cx="0" cy="10" r="11" fill="#8B3A2E"/><path d="M 0,22 C -11,22 -17,26 -17,34 C -17,52 -14,70 -12,86 C -11,108 -13,122 -15,132 L 15,132 C 13,122 11,108 12,86 C 14,70 17,52 17,34 C 17,26 11,22 0,22 Z" fill="#8B3A2E"/></g>
+        <g transform="translate(140, 0) rotate(-8 0 130)"><circle cx="0" cy="20" r="10" fill="#C9A14A"/><path d="M 0,32 C -10,32 -16,36 -16,42 C -16,55 -13,68 -11,82 C -10,100 -12,118 -14,130 L 14,130 C 12,118 10,100 11,82 C 13,68 16,55 16,42 C 16,36 10,32 0,32 Z" fill="#C9A14A"/></g>
+      </g>
+    </svg>
+    <span class="logo-text"><span class="logo-title">Human <span class="logo-accent">A&amp;P</span></span><span class="logo-sub">Lecture Slides &middot; MedMasters Collaborative</span></span>
+  </a>
+</header>
+<section class="lecture-hero" aria-labelledby="lecture-title">
+  <div class="hero-eyebrow">Cardiovascular &middot; Lecture Slides &middot; Conduction System</div>
+  <h1 id="lecture-title" class="hero-headline">Cardiac Conduction: Anatomy and <span class="accent">Physiology</span>.</h1>
+  <p class="hero-subhead">Nine slides that trace an electrical impulse from the SA node to the ventricles, name every structure, and explain what fails when one part of the path breaks. Built around one patient, Jack, in complete heart block. Pairs with the live monitor demo.</p>
+  <div class="hero-actions"></div>
+</section>
+<main class="deck" id="deck" aria-label="Cardiac conduction lecture slides">
+
+  <article class="slide title-slide" id="slide-0" aria-labelledby="s0-title">
+    <header class="slide-header"><span class="slide-num" aria-hidden="true">00</span><div><p class="slide-eyebrow">Core concept</p><h2 id="s0-title" class="slide-title">The Conduction System at a Glance</h2></div><span class="slide-meta" aria-hidden="true">Start here</span></header>
+    <div class="slide-body">
+      <div class="slide-content">
+        <h3>What you&#x27;ll do</h3>
+        <ul>
+          <li>Trace one impulse from the <strong>SA node</strong> to the ventricles</li>
+          <li>Name each structure and give its <strong>intrinsic rate</strong></li>
+          <li>Read a strip with two words: bump is atria, spike is ventricles</li>
+          <li>Explain <strong>automaticity</strong> from cell physiology</li>
+          <li>Predict the rhythm when the path <strong>breaks</strong> (Jack)</li>
+        </ul>
+      </div>
+      <div class="tree-col" aria-label="Components of the cardiac conduction system">
+        <div class="tree">
+          <div class="tree-root">Cardiac Conduction System</div>
+          <div class="tree-branches">
+            <div class="tree-branch"><h4>Pacemaker (upstairs)</h4><div class="subtype">SA node 60 to 100</div><div class="subtype">Sets the pace, fires the atria</div></div>
+            <div class="tree-branch alt"><h4>The gate</h4><div class="subtype">AV node 40 to 55</div><div class="subtype">The built-in delay</div></div>
+            <div class="tree-branch"><h4>The staircase</h4><div class="subtype">Bundle of His</div><div class="subtype">Right + left bundle branches</div><div class="subtype">Purkinje fibers 25 to 40</div></div>
+            <div class="tree-branch alt"><h4>The insulation</h4><div class="subtype">Cardiac fibrous skeleton</div><div class="subtype">No signal crosses it</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="slide" id="slide-1" aria-labelledby="s1-title">
+    <header class="slide-header"><span class="slide-num" aria-hidden="true">01</span><div><p class="slide-eyebrow">The case</p><h2 id="s1-title" class="slide-title">Meet Jack</h2></div><span class="slide-meta" aria-hidden="true">Hook</span></header>
+    <div class="slide-body">
+      <div class="slide-content">
+        <h3>72 year old, fainted in his garden</h3>
+        <ul>
+          <li>Stood up, passed out for a few seconds: a <strong>syncopal episode</strong></li>
+          <li>On the monitor: heart rate <strong>38 and steady</strong></li>
+          <li>One amber alarm: <strong>Brady</strong>, slow</li>
+          <li>Two rhythms at once: small bumps near <strong>80</strong>, tall spikes near <strong>38</strong></li>
+          <li>And they are <strong>not lined up</strong>, they ignore each other</li>
+        </ul>
+        <div class="prompt"><strong>Predict first:</strong> how can the top of Jack&#x27;s heart and the bottom of Jack&#x27;s heart beat at two different rates, at the same time, in the same chest? Hold your answer until slide 06.</div>
+      </div>
+      <div class="figure-col">
+        <div class="vitals-panel" role="img" aria-label="Bedside monitor: heart rate 38, blood pressure 86 over 54, oxygen 95 percent, respiratory rate 18, Brady alarm.">
+          <div class="vitals-top"><span>JACK &middot; 72 M</span><span class="alarm">Brady</span></div>
+          <div class="vitals-grid">
+            <div class="v"><div class="vlab">HR</div><div class="vnum">38 <span>bpm</span></div></div>
+            <div class="v"><div class="vlab">SpO2</div><div class="vnum">95 <span>%</span></div></div>
+            <div class="v"><div class="vlab">NIBP</div><div class="vnum">86/54</div></div>
+            <div class="v"><div class="vlab">RR</div><div class="vnum">18 <span>/min</span></div></div>
+          </div>
+        </div>
+        <p class="figure-cap">Atria near 80, ventricles near 38, dissociated. <strong>The numbers look impossible. They are not.</strong></p>
+      </div>
+    </div>
+  </article>
+
+  <article class="slide" id="slide-2" aria-labelledby="s2-title">
+    <header class="slide-header"><span class="slide-num" aria-hidden="true">02</span><div><p class="slide-eyebrow">Anatomy</p><h2 id="s2-title" class="slide-title">The Pathway, Named</h2></div><span class="slide-meta" aria-hidden="true">Trace it</span></header>
+    <div class="slide-body">
+      <div class="slide-content">
+        <h3>One signal runs the whole heart</h3>
+        <ul>
+          <li><strong>SA node</strong>: at the junction of the superior vena cava and right atrium, the primary pacemaker</li>
+          <li><strong>AV node</strong>: base of the interatrial septum, above the tricuspid valve, the only electrical door downstairs</li>
+          <li><strong>Bundle of His</strong>: the staircase off the AV node, runs down the interventricular septum</li>
+          <li><strong>Right and left bundle branches</strong>: split along the septum toward the apex</li>
+          <li><strong>Purkinje fibers</strong>: fine wiring into ventricular muscle, fire from the apex up</li>
+          <li><strong>Fibrous skeleton</strong>: the insulating slab, no signal crosses it</li>
+        </ul>
+      </div>
+      <div class="figure-col">
+        <svg viewBox="0 0 360 380" role="img" aria-label="Schematic of the conduction pathway. SA node in the upper right atrium spreads across the atria to the AV node at the floor. From the AV node the bundle of His passes through the fibrous skeleton, splits into right and left bundle branches down the septum, and ends in Purkinje fibers in the ventricles.">
+          <rect x="40" y="28" width="280" height="150" rx="14" fill="#FFFFFF" stroke="#0B1530" stroke-width="1.5"/>
+          <rect x="40" y="200" width="280" height="152" rx="14" fill="#FFFFFF" stroke="#0B1530" stroke-width="1.5"/>
+          <rect x="40" y="176" width="280" height="26" fill="#0B1530"/>
+          <text x="52" y="46" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#0B1530" opacity="0.6" letter-spacing="1.5">ATRIA</text>
+          <text x="52" y="346" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#0B1530" opacity="0.6" letter-spacing="1.5">VENTRICLES</text>
+          <text x="180" y="193" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#FFFFFF" letter-spacing="0.5">FIBROUS SKELETON (insulator)</text>
+          <!-- spread across atria -->
+          <path d="M268,70 Q210,150 182,168" fill="none" stroke="#8B3A2E" stroke-width="2" stroke-dasharray="4 4"/>
+          <!-- His through skeleton -->
+          <path d="M180,168 L180,228" fill="none" stroke="#0B1530" stroke-width="3"/>
+          <!-- bundle branches -->
+          <path d="M180,228 L122,316" fill="none" stroke="#0B1530" stroke-width="3"/>
+          <path d="M180,228 L238,316" fill="none" stroke="#0B1530" stroke-width="3"/>
+          <!-- purkinje forks -->
+          <g stroke="#C9A14A" stroke-width="2" fill="none">
+            <path d="M122,316 l-16,16 M122,316 l4,20 M122,316 l18,12"/>
+            <path d="M238,316 l16,16 M238,316 l-4,20 M238,316 l-18,12"/>
+          </g>
+          <!-- nodes -->
+          <circle cx="268" cy="70" r="11" fill="#8B3A2E"/><text x="268" y="74" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="800" fill="#FFFFFF">SA</text>
+          <circle cx="180" cy="166" r="11" fill="#8B3A2E"/><text x="180" y="170" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="800" fill="#FFFFFF">AV</text>
+          <!-- labels -->
+          <text x="252" y="58" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="#0B1530">SA node 60 to 100</text>
+          <text x="166" y="150" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="#0B1530">AV node 40 to 55</text>
+          <text x="196" y="250" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="#0B1530">Bundle of His</text>
+          <text x="100" y="300" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700" fill="#0B1530">Bundle branches</text>
+          <text x="262" y="300" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700" fill="#C9A14A">Purkinje 25 to 40</text>
+        </svg>
+        <p class="figure-cap">The only way down is one staircase with a door at the top. <strong>Remember the door and the staircase.</strong></p>
+      </div>
+    </div>
+  </article>
+
+  <article class="slide" id="slide-3" aria-labelledby="s3-title">
+    <header class="slide-header"><span class="slide-num" aria-hidden="true">03</span><div><p class="slide-eyebrow">Physiology</p><h2 id="s3-title" class="slide-title">The Spark and the Delay</h2></div><span class="slide-meta" aria-hidden="true">Mechanism</span></header>
+    <div class="slide-body">
+      <div class="slide-content">
+        <h3>Why the SA node leads and the AV node waits</h3>
+        <ul>
+          <li>The <strong>SA node</strong> fires on its own and is the fastest spark, so it is the boss</li>
+          <li>Its signal sweeps both atria: that is the <strong>P wave</strong>, bump means atria firing</li>
+          <li>The atria contract and finish loading the ventricles</li>
+          <li>The <strong>AV node</strong> opens slowly on purpose: a delay of about one tenth of a second</li>
+          <li>That pause lets filling finish before the ventricles fire. The delay is a <strong>feature, not a flaw</strong></li>
+          <li>Then the signal runs the His-Purkinje staircase and the ventricles fire: that is the <strong>QRS</strong></li>
+        </ul>
+      </div>
+      <div class="figure-col">
+        <svg viewBox="0 0 520 170" role="img" aria-label="One normal beat on the strip. A small P wave, a short flat AV delay, then a tall QRS complex, then a T wave.">
+          <line x1="10" y1="110" x2="510" y2="110" stroke="#0B1530" stroke-width="1" opacity="0.25"/>
+          <path d="M10,110 H70 Q92,82 114,110 H150 L160,124 L176,40 L190,134 L200,110 H250 Q280,72 310,110 H510"
+                fill="none" stroke="#0B1530" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+          <text x="92" y="74" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" fill="#8B3A2E">P</text>
+          <text x="176" y="32" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" fill="#0B1530">QRS</text>
+          <text x="280" y="64" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" fill="#C9A14A">T</text>
+          <line x1="114" y1="118" x2="150" y2="118" stroke="#8B3A2E" stroke-width="2"/>
+          <text x="132" y="150" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700" fill="#8B3A2E">AV delay</text>
+        </svg>
+        <p class="figure-cap"><strong>P</strong> is atria, <strong>QRS</strong> is ventricles, the flat stretch between is the AV node holding the signal.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="slide info-slide" id="slide-4" aria-labelledby="s4-title">
+    <header class="slide-header"><span class="slide-num" aria-hidden="true">04</span><div><p class="slide-eyebrow">Physiology</p><h2 id="s4-title" class="slide-title">Every Floor Has Its Own Clock</h2></div><span class="slide-meta" aria-hidden="true">Concept</span></header>
+    <div class="slide-body">
+      <div class="slide-content">
+        <h3>Automaticity and the intrinsic-rate ladder</h3>
+        <ul>
+          <li>The conduction system is built from <strong>nodal cells</strong>, not muscle: they do not contract</li>
+          <li>They have <strong>no stable resting membrane potential</strong>, so they drift up to threshold and fire on their own</li>
+          <li>That is <strong>automaticity</strong>, and every level has it</li>
+          <li>We only feel the SA node because the <strong>fastest clock resets the slower ones</strong> before they fire</li>
+          <li>If the fast signal stops reaching a floor, that floor runs on its backup: an <strong>escape rhythm</strong></li>
+          <li>The lower in the system, the <strong>slower</strong> the backup clock</li>
+        </ul>
+        <table class="ratetable">
+          <caption>Intrinsic rates down the system</caption>
+          <thead><tr><th scope="col">Structure</th><th scope="col">Location</th><th scope="col">Rate (bpm)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">SA node</th><td>Junction of the superior vena cava and right atrium</td><td class="rate">60 to 100</td></tr>
+            <tr><th scope="row">AV node and bundle of His</th><td>Base of the interatrial septum, into the septum</td><td class="rate">40 to 55</td></tr>
+            <tr><th scope="row">Purkinje fibers and ventricle</th><td>Ventricular walls, from the apex up</td><td class="rate">25 to 40</td></tr>
+          </tbody>
+        </table>
+        <div class="takeaway"><strong>One idea to say out loud:</strong> every floor of the heart has its own heartbeat. You never notice, until the staircase fails.</div>
+      </div>
+    </div>
+  </article>
+
+  <article class="slide" id="slide-5" aria-labelledby="s5-title">
+    <header class="slide-header"><span class="slide-num" aria-hidden="true">05</span><div><p class="slide-eyebrow">Read-out</p><h2 id="s5-title" class="slide-title">Reading the Strip</h2></div><span class="slide-meta" aria-hidden="true">ECG</span></header>
+    <div class="slide-body">
+      <div class="slide-content">
+        <h3>What the monitor is telling you</h3>
+        <ul>
+          <li><strong>P wave</strong>: atrial firing (SA node sweeping the atria)</li>
+          <li><strong>QRS complex</strong>: ventricular firing (His-Purkinje into muscle)</li>
+          <li><strong>T wave</strong>: ventricles resetting (repolarization)</li>
+          <li>Normal: each P is followed by one QRS, in step</li>
+          <li>You do not need to measure anything today, just track <strong>bump then spike</strong></li>
+        </ul>
+        <div class="prompt"><strong>Check:</strong> on a normal strip, how many QRS complexes should you see for each P wave? (One. They march together.)</div>
+      </div>
+      <div class="figure-col">
+        <svg viewBox="0 0 520 150" role="img" aria-label="A normal strip: P wave, QRS, T wave repeating, each P followed by one QRS in step.">
+          <line x1="10" y1="95" x2="510" y2="95" stroke="#0B1530" stroke-width="1" opacity="0.25"/>
+          <path d="M10,95 H40 Q54,76 68,95 H92 L98,104 L108,34 L118,110 L126,95 H150 Q168,66 186,95 H214
+                   Q228,76 242,95 H266 L272,104 L282,34 L292,110 L300,95 H324 Q342,66 360,95 H388
+                   Q402,76 416,95 H440 L446,104 L456,34 L466,110 L474,95 H510"
+                fill="none" stroke="#0B1530" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+          <text x="54" y="68" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#8B3A2E">P</text>
+          <text x="108" y="26" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#0B1530">QRS</text>
+          <text x="168" y="58" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#C9A14A">T</text>
+        </svg>
+        <p class="figure-cap">A normal rhythm: <strong>one P, one QRS, in step</strong>, over and over.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="slide" id="slide-6" aria-labelledby="s6-title">
+    <header class="slide-header"><span class="slide-num" aria-hidden="true">06</span><div><p class="slide-eyebrow">The break</p><h2 id="s6-title" class="slide-title">Complete Heart Block</h2></div><span class="slide-meta" aria-hidden="true">Jack</span></header>
+    <div class="slide-body">
+      <div class="slide-content">
+        <h3>The door is locked</h3>
+        <ul>
+          <li>In <strong>third degree (complete) block</strong> the AV door is shut: atrial signals reach it and stop</li>
+          <li>The SA node does not know, so the atria keep firing near <strong>80</strong> (P waves march on)</li>
+          <li>Cut off, the ventricles fall back on their own backup: <strong>25 to 40</strong>. Jack lands at 38</li>
+          <li>Two regular rhythms now run on <strong>separate clocks</strong>: P and QRS never line up</li>
+          <li><strong>Clinical thread:</strong> the AV node is fed by a branch of the <strong>right coronary artery</strong>, so an inferior heart attack can produce exactly this</li>
+        </ul>
+        <div class="prompt"><strong>Now answer slide 01:</strong> the top and bottom run at two rates because the door between them is shut. They are the two intrinsic rates of two floors that stopped talking.</div>
+      </div>
+      <div class="figure-col">
+        <svg viewBox="0 0 520 160" role="img" aria-label="Dissociation strip. P waves are regular and closely spaced. QRS complexes are regular but widely spaced. The two never line up.">
+          <line x1="10" y1="92" x2="510" y2="92" stroke="#0B1530" stroke-width="1" opacity="0.22"/>
+          <!-- P waves, regular, rust, spacing ~62 -->
+          <g fill="none" stroke="#8B3A2E" stroke-width="2.5" stroke-linecap="round">
+            <path d="M28,92 Q40,76 52,92"/><path d="M90,92 Q102,76 114,92"/><path d="M152,92 Q164,76 176,92"/>
+            <path d="M214,92 Q226,76 238,92"/><path d="M276,92 Q288,76 300,92"/><path d="M338,92 Q350,76 362,92"/>
+            <path d="M400,92 Q412,76 424,92"/><path d="M462,92 Q474,76 486,92"/>
+          </g>
+          <!-- QRS, regular, navy, spacing ~132, offset -->
+          <g fill="none" stroke="#0B1530" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M58,92 L64,102 L72,40 L80,108 L86,92"/>
+            <path d="M190,92 L196,102 L204,40 L212,108 L218,92"/>
+            <path d="M322,92 L328,102 L336,40 L344,108 L350,92"/>
+            <path d="M454,92 L460,102 L468,40 L476,108 L482,92"/>
+          </g>
+          <text x="40" y="68" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#8B3A2E">P</text>
+          <text x="72" y="30" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#0B1530">QRS</text>
+          <text x="260" y="138" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700" fill="#0B1530" opacity="0.7">P near 80 &middot; QRS near 38 &middot; no relationship</text>
+        </svg>
+        <p class="figure-cap"><strong>Two regular rhythms, no relationship.</strong> P to P is constant, R to R is constant, they do not align.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="slide info-slide" id="slide-7" aria-labelledby="s7-title">
+    <header class="slide-header"><span class="slide-num" aria-hidden="true">07</span><div><p class="slide-eyebrow">Read straight off the bedside</p><h2 id="s7-title" class="slide-title">Why Jack Faints</h2></div><span class="slide-meta" aria-hidden="true">Tie it together</span></header>
+    <div class="slide-body">
+      <div class="slide-content">
+        <h3>Electrical problem, mechanical consequence</h3>
+        <ul>
+          <li>Only <strong>ventricular beats</strong> eject blood, so the pulse and SpO2 track 38, not 80</li>
+          <li>A rate of 38 <strong>drops cardiac output</strong></li>
+          <li>The brain is briefly underperfused, so Jack feels lightheaded and faints</li>
+          <li>The monitor is showing a <strong>perfusion problem caused by an electrical one</strong></li>
+          <li>The two impossible numbers were the intrinsic rates of two disconnected floors all along</li>
+        </ul>
+        <div class="takeaway"><strong>Takeaway:</strong> you read Jack&#x27;s heart not by memorizing a strip, but by understanding the building. Trace the beat, find the break, predict the rate.</div>
+      </div>
+    </div>
+  </article>
+
+  <article class="slide info-slide" id="slide-8" aria-labelledby="s8-title">
+    <header class="slide-header"><span class="slide-num" aria-hidden="true">08</span><div><p class="slide-eyebrow">Application</p><h2 id="s8-title" class="slide-title">Your Two Calls</h2></div><span class="slide-meta" aria-hidden="true">Apply</span></header>
+    <div class="slide-body">
+      <div class="slide-content">
+        <h3>Reason from the anatomy</h3>
+        <ul>
+          <li><strong>Call 1.</strong> The backup rate tells you where the break is. A high block (at the AV node) leaves a faster junctional backup, 40 to 55. A low block (in the His-Purkinje system) leaves only 25 to 40. Jack escapes at 38, so his block is <strong>low</strong></li>
+          <li><strong>Call 2.</strong> You can place one pacing wire: atrium, AV node, or ventricle. The break is below the AV node, so pacing above it changes nothing. Drive the <strong>ventricle</strong>, at the right ventricular apex</li>
+          <li>That is what a transvenous or permanent pacemaker does: an artificial route past the broken door</li>
+        </ul>
+        <div class="takeaway"><strong>Goal met:</strong> trace any beat from the SA node spark, through the atria, down the AV node door and the His-Purkinje staircase to the ventricles, and when something breaks, predict both what the rhythm will do and where the problem sits.</div>
+      </div>
+    </div>
+  </article>
+
+</main>
+<footer class="footer-section">
+  <p class="footer-byline">Dr. Sharilyn Rennie</p>
+  <p class="footer-meta">Human A&amp;P &middot; Cardiac Conduction &middot; Source: <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity" target="_blank" rel="noopener">OpenStax &sect;19.2 Cardiac Muscle and Electrical Activity</a>, CC BY 4.0</p>
+</footer>
+<script>
+/* Per-slide and whole-deck print to PDF */
+(function(){
+  var hero = document.querySelector('.hero-actions');
+  if (hero) {
+    var pdfBtn = document.createElement('button');
+    pdfBtn.type = 'button';
+    pdfBtn.className = 'ghost';
+    pdfBtn.id = 'printDeckPdf';
+    pdfBtn.textContent = 'Download PDF pack';
+    pdfBtn.setAttribute('aria-label', 'Print or save the whole slide pack as PDF');
+    pdfBtn.addEventListener('click', function(){
+      document.body.classList.remove('print-single');
+      document.querySelectorAll('.slide.print-target').forEach(function(s){ s.classList.remove('print-target'); });
+      window.print();
+    });
+    hero.appendChild(pdfBtn);
+  }
+  document.querySelectorAll('.slide').forEach(function(slide){
+    var header = slide.querySelector('.slide-header');
+    if (!header) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'slide-print-btn';
+    btn.textContent = 'Print this slide';
+    btn.setAttribute('aria-label', 'Print just this slide as a one-page PDF');
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      document.querySelectorAll('.slide.print-target').forEach(function(s){ s.classList.remove('print-target'); });
+      slide.classList.add('print-target');
+      document.body.classList.add('print-single');
+      setTimeout(function(){ window.print(); }, 60);
+    });
+    header.appendChild(btn);
+  });
+  window.addEventListener('afterprint', function(){
+    document.body.classList.remove('print-single');
+    document.querySelectorAll('.slide.print-target').forEach(function(s){ s.classList.remove('print-target'); });
+  });
+})();
+/* iframe height sender (Kajabi / Canvas) */
+(function(){
+  var FRAME_ID = 'slides-cardiac-conduction';
+  function sendHeight(){ var h = Math.max(document.documentElement.scrollHeight, document.body?document.body.scrollHeight:0); if (window.parent && window.parent!==window) parent.postMessage({type:'resize', id:FRAME_ID, height:h}, '*'); }
+  window.addEventListener('load', sendHeight); window.addEventListener('resize', sendHeight);
+  if (window.ResizeObserver) new ResizeObserver(sendHeight).observe(document.body);
+  [200,600,1200,2400].forEach(function(t){ setTimeout(sendHeight, t); });
+})();
+</script>
+</body>
+</html>
